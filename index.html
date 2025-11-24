@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <link rel="icon" type="image/jpeg" href="./assets/favicon.jpg">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YouTube Ads Masterclass - Challenge Interactif</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- GSAP Animation Library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    
+    <!-- Canvas Confetti -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
+    
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- ============================================
+         HERO LANDING PAGE
+         ============================================ -->
+    <section id="hero" class="hero-section px-4">
+        <canvas id="particles-canvas" class="particles-canvas"></canvas>
+        
+        <!-- Background Laptop Image -->
+        <img 
+            src="./assets/images/hero-laptop.png" 
+            alt="Laptop Background" 
+            class="absolute bottom-0 left-1/2 -translate-x-1/2 translate-y-[40%] max-md:translate-y-[60%] w-[1200px] opacity-20 max-md:opacity-10 blur-[3px] pointer-events-none z-0"
+        />
+        
+        <div class="hero-content relative z-10 pt-24">
+            <div class="hero-badge">
+                <span class="badge-icon"><i class="ph-fill ph-student"></i></span>
+                <span>Licence SITD - Projet 2025</span>
+            </div>
+
+            <h1 class="hero-title text-3xl md:text-6xl lg:text-7xl">
+                YOUTUBE ADS
+                <br>
+                <span class="gradient-text">MASTERCLASS</span>
+            </h1>
+
+            <p class="hero-subtitle mb-6 md:mb-10">
+                Plongez dans les stratégies publicitaires.<br>
+                <span class="highlight">Analysez</span>, 
+                <span class="highlight">Décryptez</span>, 
+                <span class="highlight">Gagnez</span>.
+            </p>
+
+            <button id="start-btn" class="hero-button">
+                <span class="button-content">
+                    <span class="button-icon"><i class="ph-bold ph-rocket-launch"></i></span>
+                    <span>LANCER L'EXPÉRIENCE</span>
+                </span>
+                <div class="button-glow"></div>
+            </button>
+
+            <div class="hero-stats mt-10 md:mt-20 pb-32">
+                <div class="stat-item-hero">
+                    <div class="stat-number">7</div>
+                    <div class="stat-label">Missions</div>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat-item-hero">
+                    <div class="stat-number">100%</div>
+                    <div class="stat-label">Interactif</div>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat-item-hero">
+                    <div class="stat-number"><i class="ph-fill ph-infinity"></i></div>
+                    <div class="stat-label">Apprentissage</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="scroll-indicator mt-8">
+            <div class="mouse">
+                <div class="wheel"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         GAME SECTION
+         ============================================ -->
+    <section id="game" class="game-section">
+        <!-- Navigation Bar -->
+        <nav class="navbar-game">
+            <div class="navbar-content">
+                <!-- Left: Home Button -->
+                <button id="btn-home" class="nav-button nav-button-home">
+                    <i class="ph-bold ph-house nav-icon" style="width: 20px; height: 20px; font-size: 20px;"></i>
+                    <span class="nav-text">Accueil</span>
+                </button>
+
+                <!-- Center: Logo/Title -->
+                <div class="nav-logo">
+                    <span class="nav-logo-icon"><i class="ph-fill ph-target"></i></span>
+                    <span class="nav-logo-text">YouTube Ads Challenge</span>
+                </div>
+
+                <!-- Right: Download PDF Button -->
+                <a 
+                    id="btn-download" 
+                    href="./assets/docs/presentation.pdf" 
+                    download="Projet_SITD_Presentation.pdf"
+                    target="_blank"
+                    class="nav-button nav-button-download">
+                    <i class="ph-bold ph-download-simple nav-icon" style="width: 20px; height: 20px; font-size: 20px;"></i>
+                    <span class="nav-text">Télécharger le PDF</span>
+                </a>
+            </div>
+        </nav>
+
+        <div class="min-h-screen py-12 px-4 sm:px-6 lg:px-8 pb-20">
+            <div class="max-w-7xl mx-auto">
+                <!-- Header Section -->
+                <div class="text-center mb-16 animate-fade-in">
+                    <div class="inline-block mb-4">
+                        <span class="px-4 py-2 bg-gradient-to-r from-purple-600 to-pink-600 text-white text-sm font-bold rounded-full uppercase tracking-wider">
+                            <i class="ph-fill ph-target"></i> Challenge Interactif
+                        </span>
+                    </div>
+                    <h1 class="text-5xl sm:text-7xl font-black text-white mb-6 tracking-tight">
+                        YouTube Ads <span class="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-pink-400">Challenge</span>
+                    </h1>
+                    <p class="text-xl sm:text-2xl text-gray-400 font-light max-w-3xl mx-auto">
+                        Testez vos connaissances sur les formats publicitaires YouTube. Analysez les vidéos et identifiez le bon format !
+                    </p>
+                    <div class="mt-8 flex items-center justify-center gap-6 text-sm">
+                        <div class="flex items-center gap-2">
+                            <div class="w-3 h-3 bg-green-500 rounded-full animate-pulse"></div>
+                            <span class="text-gray-400">7 Missions</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <div class="w-3 h-3 bg-purple-500 rounded-full animate-pulse"></div>
+                            <span class="text-gray-400">Feedback Instantané</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Mission Cards Grid -->
+                <div id="cards-container" class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <!-- Cards will be generated dynamically by JavaScript -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+</html>
