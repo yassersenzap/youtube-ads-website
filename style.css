@@ -382,6 +382,43 @@ body::before {
 }
 
 /* ============================================
+   IMAGE LIGHTBOX STYLES
+   ============================================ */
+.cursor-zoom-in {
+    cursor: zoom-in;
+}
+
+#image-modal {
+    animation: fadeInModal 0.3s ease-out;
+}
+
+#image-modal.opacity-0 {
+    pointer-events: none;
+}
+
+#modal-img {
+    box-shadow: 0 25px 100px rgba(0, 0, 0, 0.8);
+    user-select: none;
+    -webkit-user-drag: none;
+}
+
+@keyframes fadeInModal {
+    from {
+        backdrop-filter: blur(0px);
+    }
+    to {
+        backdrop-filter: blur(8px);
+    }
+}
+
+/* Keyboard hint styling */
+kbd {
+    font-family: 'Inter', monospace;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+/* ============================================
    HERO LANDING PAGE
    ============================================ */
 .hero-section {
